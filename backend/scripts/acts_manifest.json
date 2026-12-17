@@ -1,0 +1,189 @@
+[
+  {
+    "match": "criminal_procedure",
+    "short_name": "CrPC",
+    "title": "Code of Criminal Procedure, 1898",
+    "year": 1898,
+    "category": "criminal",
+    "description": "How criminal cases are investigated, tried and appealed: arrest, FIR, bail, trial, sentencing."
+  },
+  {
+    "match": "Constitution_of_Pakistan",
+    "short_name": "Constitution",
+    "title": "Constitution of the Islamic Republic of Pakistan, 1973",
+    "year": 1973,
+    "category": "constitutional",
+    "description": "The supreme law: fundamental rights, the structure of government and the judiciary (as modified up to 28 February 2012).",
+    "stop_at_last": "^\\[?ANNEX\\b",
+    "text_fixes": [
+      {
+        "find": "^25A\\. Equality of citizens",
+        "replace": "25. Equality of citizens"
+      },
+      {
+        "find": "^25\\. Right to education",
+        "replace": "25A. Right to education"
+      }
+    ]
+  },
+  {
+    "match": "Child_Marriage",
+    "short_name": "CMRA",
+    "title": "Child Marriage Restraint Act, 1929",
+    "year": 1929,
+    "category": "family",
+    "description": "Punishes the solemnisation of marriages involving a child and lets courts stop them."
+  },
+  {
+    "match": "Penal_Code|Pakistan Penal Code|\\bPPC\\b",
+    "short_name": "PPC",
+    "title": "Pakistan Penal Code, 1860",
+    "year": 1860,
+    "category": "criminal",
+    "description": "Defines crimes and their punishments: offences against the person, property, the state and public order."
+  },
+  {
+    "match": "Qanun.?e.?shad",
+    "short_name": "Qanun-e-Shahadat",
+    "title": "Qanun-e-Shahadat Order, 1984",
+    "year": 1984,
+    "category": "evidence",
+    "description": "Rules on what evidence courts accept and how facts are proved."
+  },
+  {
+    "match": "CONTRACT ACT",
+    "short_name": "Contract Act",
+    "title": "Contract Act, 1872",
+    "year": 1872,
+    "category": "commercial",
+    "description": "When promises become legally binding contracts, and what happens when they are broken."
+  },
+  {
+    "match": "GUARDIANS",
+    "short_name": "Guardians and Wards Act",
+    "title": "Guardians and Wards Act, 1890",
+    "year": 1890,
+    "category": "family",
+    "description": "Appointment of guardians and custody of minors."
+  },
+  {
+    "match": "MUSLIM FAMILY",
+    "short_name": "MFLO",
+    "title": "Muslim Family Laws Ordinance, 1961",
+    "year": 1961,
+    "category": "family",
+    "description": "Marriage registration, divorce, polygamy permission, maintenance and inheritance of orphaned grandchildren."
+  },
+  {
+    "match": "PARTNERSHIP",
+    "short_name": "Partnership Act",
+    "title": "Partnership Act, 1932",
+    "year": 1932,
+    "category": "commercial",
+    "description": "Rights and duties of partners in a firm."
+  },
+  {
+    "match": "ELECTRONIC CRIM|PECA",
+    "short_name": "PECA",
+    "title": "Prevention of Electronic Crimes Act, 2016",
+    "year": 2016,
+    "category": "cyber",
+    "description": "Online offences: hacking, cyber stalking, identity theft and fraud, and the powers to investigate them."
+  },
+  {
+    "match": "CONSUMER PROTECTION",
+    "short_name": "Punjab Consumer Protection Act",
+    "title": "Punjab Consumer Protection Act, 2005",
+    "year": 2005,
+    "category": "consumer",
+    "description": "Consumer rights and the courts that decide complaints about defective goods and services in Punjab."
+  },
+  {
+    "match": "REGISTRATION ACT",
+    "short_name": "Registration Act",
+    "title": "Registration Act, 1908",
+    "year": 1908,
+    "category": "property",
+    "description": "Which documents must be registered and how registration works."
+  },
+  {
+    "match": "SALE OF GOODS",
+    "short_name": "Sale of Goods Act",
+    "title": "Sale of Goods Act, 1930",
+    "year": 1930,
+    "category": "commercial",
+    "description": "Contracts for the sale of goods: delivery, payment, warranties and remedies."
+  },
+  {
+    "match": "SPECIFIC RELIEF",
+    "short_name": "Specific Relief Act",
+    "title": "Specific Relief Act, 1877",
+    "year": 1877,
+    "category": "civil",
+    "description": "Court orders that make someone perform a contract or stop doing something."
+  },
+  {
+    "match": "STAMP ACT",
+    "short_name": "Stamp Act",
+    "title": "Stamp Act, 1899",
+    "year": 1899,
+    "category": "property",
+    "description": "Stamp duty on documents and what happens to unstamped documents."
+  },
+  {
+    "match": "TRADE MARKS",
+    "short_name": "Trade Marks Ordinance",
+    "title": "Trade Marks Ordinance, 2001",
+    "year": 2001,
+    "category": "intellectual",
+    "description": "Registering and protecting trade marks."
+  },
+  {
+    "match": "TRANSFER OF PROPERTY",
+    "short_name": "Transfer of Property Act",
+    "title": "Transfer of Property Act, 1882",
+    "year": 1882,
+    "category": "property",
+    "description": "Sale, mortgage, lease, gift and exchange of property."
+  },
+  {
+    "match": "Copyright",
+    "short_name": "Copyright Ordinance",
+    "title": "Copyright Ordinance, 1962",
+    "year": 1962,
+    "category": "intellectual",
+    "description": "Protection of authors' and creators' rights in their works."
+  },
+  {
+    "match": "INCOME TAX",
+    "short_name": "Income Tax Ordinance",
+    "title": "Income Tax Ordinance, 2001",
+    "year": 2001,
+    "category": "tax",
+    "description": "Who pays income tax, how it is calculated, returns, penalties and appeals."
+  },
+  {
+    "match": "Sales Tax Act",
+    "short_name": "Sales Tax Act",
+    "title": "Sales Tax Act, 1990",
+    "year": 1990,
+    "category": "tax",
+    "description": "Sales tax registration, invoicing, returns, refunds and penalties."
+  },
+  {
+    "match": "COMPANIES ACT",
+    "short_name": "Companies Act",
+    "title": "Companies Act, 2017",
+    "year": 2017,
+    "category": "corporate",
+    "description": "Forming and running companies: directors, shareholders, meetings, accounts and winding up."
+  },
+  {
+    "match": "arms",
+    "short_name": "Punjab Arms Rules",
+    "title": "Punjab Arms Rules, 2017",
+    "year": 2017,
+    "category": "criminal",
+    "description": "Licensing, possession and carrying of arms in Punjab."
+  }
+]

@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "@fontsource/literata/latin-500.css";
+@import "@fontsource/literata/latin-600.css";
+@import "@fontsource/literata/latin-400-italic.css";
+@import "@fontsource/instrument-sans/latin-400.css";
+@import "@fontsource/instrument-sans/latin-500.css";
+@import "@fontsource/instrument-sans/latin-600.css";
+@import "@fontsource/noto-nastaliq-urdu/arabic-400.css";
+@import "@fontsource/noto-nastaliq-urdu/arabic-600.css";
+
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Literata", Georgia, "Times New Roman", serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+
+  --color-paper: #f5f7f6;
+  --color-surface: #ffffff;
+  --color-ink: #16221f;
+  --color-muted: #55645f;
+  --color-line: #d9dfdb;
+  --color-line-soft: #e9eeeb;
+  --color-brand: #0e5a4a;
+  --color-brand-hover: #0a473b;
+  --color-brand-tint: #e3f0ec;
+  --color-brass: #8a6212;
+  --color-brass-tint: #f6ecd2;
+  --color-danger: #b3372a;
+  --color-danger-tint: #fbe9e6;
+  --color-ok: #2c7a4b;
+  --color-ok-tint: #e4f3ea;
+
+  --radius-control: 8px;
+  --radius-panel: 14px;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+  h1 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.9rem); }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.15rem; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 4px; }
+  [dir="rtl"], .urdu { font-family: var(--font-urdu); line-height: 2.1; }
+  ::selection { background: var(--color-brass-tint); }
+}
+
+@layer components {
+  /* Statute text: the one place the interface is typographically opinionated. */
+  .statute { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.75; max-width: 66ch; }
+  .statute p + p { margin-top: 0.9em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
