@@ -110,7 +110,6 @@ export default function Chat() {
   useEffect(() => {
     setError('')
     if (!chatId) { setMsgs([]); return }
-    if (busy) return
     setMsgs(null)
     api.get(`/chats/${chatId}`)
       .then((c) => setMsgs(c.messages))
@@ -127,23 +126,35 @@ export default function Chat() {
     let id = chatId
     try {
       if (!id) {
-        id = (await api.post('/chats')).id
+        const newChat = await api.post('/chats')
+        id = newChat.id
         navigate(`/app/ask/${id}`, { replace: true })
       }
-      setMsgs((m) => [...(m || []), { role: 'user', content: q }, { role: 'assistant', content: '', streaming: true }])
-      const patchLast = (f) => setMsgs((m) => m.map((x, i) => (i === m.length - 1 ? f(x) : x)))
+      // Add user message + empty streaming assistant bubble to local state
+      const userMsg = { role: 'user', content: q, id: null }
+      const asstMsg = { role: 'assistant', content: '', streaming: true, sources: [], suggestions: [] }
+      setMsgs((m) => [...(m || []), userMsg, asstMsg])
+
+      // patchLast always targets the last item (the streaming bubble we just added)
+      const patchLast = (f) => setMsgs((m) => {
+        if (!m || m.length === 0) return m
+        return [...m.slice(0, -1), f(m[m.length - 1])]
+      })
+
       await streamPost(
         `/chats/${id}/messages`,
         { content: q, language: user?.language === 'ur' ? 'ur' : 'en' },
         (ev, d) => {
-          if (ev === 'meta') patchLast((x) => ({ ...x, sources: d.sources, suggestions: d.suggestions }))
+          if (ev === 'meta') patchLast((x) => ({ ...x, sources: d.sources ?? [], suggestions: d.suggestions ?? [] }))
           if (ev === 'token') patchLast((x) => ({ ...x, content: x.content + d }))
           if (ev === 'done') patchLast((x) => ({ ...x, id: d.id, streaming: false }))
         }
       )
+      // Only refresh the sidebar list (titles), not the full message thread
       loadList()
     } catch (e) {
       setError(e.message)
+      // Remove the streaming bubble on error
       setMsgs((m) => (m || []).filter((x) => !x.streaming))
     } finally { setBusy(false) }
   }
