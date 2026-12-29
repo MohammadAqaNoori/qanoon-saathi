@@ -168,6 +168,50 @@ export function AppLayout() {
           </details>
         </header>
         <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8"><Outlet /></main>
+        <footer className="mt-4 border-t border-line bg-brand-deep">
+          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-8 md:grid-cols-[2fr_1fr_1fr_1fr]">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <span className="block size-8 shrink-0 overflow-hidden rounded-full">
+                  <img src="/images/logo-mark.jpg" alt="" className="size-full scale-[1.6] object-cover" />
+                </span>
+                <span className="font-serif text-[1.1rem] font-bold tracking-tight text-white">Qanoon Saathi</span>
+              </div>
+              <p className="mt-2.5 max-w-xs text-[0.85rem] text-white/60">
+                Companion in law. Plain-language access to Pakistani statutes, with the section shown every time.
+              </p>
+            </div>
+            <div>
+              <h4 className="mb-2 text-sm font-bold text-gold">Research</h4>
+              <ul className="space-y-1.5 text-[0.85rem] text-white/60">
+                <li><Link className="hover:text-white" to="/app/ask">AI assistant</Link></li>
+                <li><Link className="hover:text-white" to="/app/laws">Law library</Link></li>
+                <li><Link className="hover:text-white" to="/app/judgments">Judgments</Link></li>
+                <li><Link className="hover:text-white" to="/app/rights">Know your rights</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="mb-2 text-sm font-bold text-gold">Tools</h4>
+              <ul className="space-y-1.5 text-[0.85rem] text-white/60">
+                <li><Link className="hover:text-white" to="/app/documents">Documents</Link></li>
+                <li><Link className="hover:text-white" to="/app/complaints">Complaint navigator</Link></li>
+                <li><Link className="hover:text-white" to="/app/cases">Case tracker</Link></li>
+                <li><Link className="hover:text-white" to="/app/lawyers">Find a lawyer</Link></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="mb-2 text-sm font-bold text-gold">Account</h4>
+              <ul className="space-y-1.5 text-[0.85rem] text-white/60">
+                <li><Link className="hover:text-white" to="/app/profile">Profile & settings</Link></li>
+                <li><Link className="hover:text-white" to="/app/appointments">Appointments</Link></li>
+                <li><Link className="hover:text-white" to="/app/saved">Saved sections</Link></li>
+              </ul>
+            </div>
+          </div>
+          <p className="mx-auto max-w-6xl border-t border-white/10 px-4 py-4 text-[0.78rem] text-white/40 sm:px-8">
+            Qanoon Saathi gives legal information, not legal advice, and does not replace a licensed advocate. · COMSATS University Islamabad · CSC-336 Web Technologies
+          </p>
+        </footer>
       </div>
     </div>
     </NotificationsProvider>
