@@ -1,0 +1,37 @@
+# Environment & secrets
+.env
+backend/.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+backend/.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/build/
+
+# Uploads & user files
+backend/uploads/
+
+# Law source PDFs (large binary files — ingest your own copy)
+laws/
+docs-extracted/
+Docs.zip
+
+# macOS
+.DS_Store
+._.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp

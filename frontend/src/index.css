@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/fraunces/latin-600.css";
+@import "@fontsource/fraunces/latin-700.css";
+@import "@fontsource/figtree/latin-400.css";
+@import "@fontsource/figtree/latin-500.css";
+@import "@fontsource/figtree/latin-600.css";
+@import "@fontsource/figtree/latin-700.css";
+@import "@fontsource/noto-nastaliq-urdu/arabic-400.css";
+@import "@fontsource/noto-nastaliq-urdu/arabic-600.css";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+
+  /* Palette from the original Qanoon Saathi design: deep green, gold, cream. */
+  --color-paper: #f8f2e4;
+  --color-surface: #fffdf7;
+  --color-ink: #1b2a26;
+  --color-muted: #5d6b66;
+  --color-line: #e5dcc6;
+  --color-line-soft: #efe8d5;
+  --color-brand: #0e4d3a;
+  --color-brand-hover: #1c7a5a;
+  --color-brand-deep: #073b2c;
+  --color-brand-tint: #e3f0e8;
+  --color-gold: #c9a24b;
+  --color-gold-hover: #d8b45c;
+  --color-brass: #a8832f;
+  --color-brass-tint: #f6ecd2;
+  --color-danger: #b5382f;
+  --color-danger-tint: #fbeceb;
+  --color-ok: #1c7a5a;
+  --color-ok-tint: #e3f0e8;
+
+  --radius-control: 10px;
+  --radius-panel: 18px;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+  h1 { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 2.9rem); }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.15rem; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; border-radius: 4px; }
+  [dir="rtl"], .urdu { font-family: var(--font-urdu); line-height: 2.1; }
+  ::selection { background: var(--color-brass-tint); }
+}
+
+@layer components {
+  /* Statute text: the one place the interface is typographically opinionated. */
+  .statute { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.75; max-width: 66ch; }
+  .statute p + p { margin-top: 0.9em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
