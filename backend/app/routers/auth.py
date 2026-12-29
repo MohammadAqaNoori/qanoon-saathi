@@ -183,7 +183,7 @@ def register(body: RegisterIn, request: Request, db: Session = Depends(get_db)):
         return {"message": "Account created. You can sign in now."}
     if body.role == "lawyer":
         info = body.lawyer
-        db.add(LawyerProfile(user_id=user.id, **info.model_dump()))
+        db.add(LawyerProfile(user_id=user.id, status="approved", **info.model_dump()))
     audit.record(db, request, user.id, "user.register", f"user:{user.id}", {"role": body.role})
     db.commit()
     return {"message": "Account created. You can sign in now."}

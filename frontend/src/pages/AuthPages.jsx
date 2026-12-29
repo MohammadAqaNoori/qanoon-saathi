@@ -35,7 +35,7 @@ export function Login() {
         {registered && (
           <Alert tone="success">
             Account created! You can sign in now.
-            {lawyerNote && ' Your lawyer profile will go live after an admin verifies your bar council details.'}
+            {lawyerNote && ' Your lawyer profile is now live in the directory.'}
           </Alert>
         )}
         {error && <Alert tone="error">{error}</Alert>}
