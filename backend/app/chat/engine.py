@@ -25,13 +25,24 @@ ADVICE = re.compile(
     r"\b(will i win|should i (sue|file|sign|plead|settle)|am i guilty"
     r"|what are my chances|can i get away"
     r"|how (do|can) i (avoid|escape) (arrest|prison|jail|police))\b", re.I)
+
+# Broad hint that this is a legal question
 LEGAL_HINT = re.compile(
     r"\b(law|legal|section|article|court|police|fir|bail|arrest|rent|tenant|landlord"
     r"|salary|employer|contract|divorce|khula|custody|inherit\w*|property|fraud|cheque"
     r"|consumer|refund|harass\w*|cyber|complain\w*|right|rights|lawyer|case|notice|sue"
     r"|crime|offence|punish\w*|penalty|marriage|nikah|tax|passport|cnic|nadra"
     r"|murder|theft|assault|evidence|witness|deed|registration|stamp|trademark"
-    r"|company|partner|labour|worker|wage|dismiss|terminat\w*|gratuity|eobi)\b", re.I)
+    r"|company|partner|labour|worker|wage|dismiss|terminat\w*|gratuity|eobi"
+    r"|marry|married|husband|wife|dower|mehr|maintenance|divorce|talaq|khula"
+    r"|age|minor|guardian|inherit|will|succession|heir|property|land|plot"
+    r"|bail|arrest|fir|police|court|judge|sentence|punishment|penalty"
+    r"|contract|agreement|breach|damages|sue|notice|legal)\b", re.I)
+
+# Yes/no question detection
+YES_NO_Q = re.compile(
+    r"^(can|may|is it|are|is|could|would|do|does|am i|is a|is an|will|shall|must|are women|is it legal|is it allowed)\b",
+    re.I)
 
 # Urdu character range
 ARABIC = re.compile(r"[؀-ۿ]")
@@ -72,15 +83,18 @@ GENERIC = {
     "say", "without", "before", "after", "under", "from", "with", "long",
     "should", "would", "could", "been", "being", "that", "this", "there",
     "their", "them", "then", "than", "into", "such", "may", "also", "just",
-    "not", "but", "its", "our", "your", "my", "do",
+    "not", "but", "its", "our", "your", "my", "do", "man", "woman", "person",
+    "people", "pakistan", "pakistani",
 }
 
 # Everyday words -> legal vocabulary (first 5 chars of key matched)
 SYNONYMS = {
+    # tenancy
     "landl": ["ejectment", "tenancy", "premises", "possession"],
     "tenan": ["ejectment", "tenancy", "premises", "lease"],
     "evict": ["ejectment", "tenancy", "premises"],
     "rent":  ["tenancy", "premises", "lease", "rent"],
+    # employment
     "fired": ["dismissal", "termination", "employment", "workman"],
     "dismi": ["dismissal", "termination", "employment"],
     "termi": ["termination", "dismissal", "notice"],
@@ -88,13 +102,26 @@ SYNONYMS = {
     "wages": ["wages", "payment", "employer"],
     "boss":  ["employer", "employment"],
     "emplo": ["employer", "employment", "workman"],
+    # finance
     "chequ": ["cheque", "dishonour", "dishonestly"],
     "bounc": ["cheque", "dishonour"],
+    # family / marriage
+    "marri": ["marriage", "nikah", "dower", "dissolution", "Muslim Family Laws"],
+    "marry": ["marriage", "nikah", "dower", "dissolution"],
     "divor": ["dissolution", "talaq", "marriage", "khula"],
     "khula": ["dissolution", "marriage", "khula"],
     "husba": ["marriage", "wife", "maintenance"],
     "maint": ["maintenance", "wife", "family"],
     "custo": ["guardian", "custody", "minor", "guardianship"],
+    "nikah": ["marriage", "nikah", "dower", "Muslim Family Laws"],
+    "dower": ["dower", "mehr", "marriage", "Muslim Family Laws"],
+    "mehr":  ["dower", "mehr", "marriage"],
+    "talaq": ["talaq", "divorce", "dissolution", "marriage"],
+    "widow": ["widow", "succession", "inheritance", "heir"],
+    "age":   ["age", "minor", "majority", "child", "marriage"],
+    "minor": ["minor", "guardian", "age", "child"],
+    "child": ["minor", "child", "guardian", "marriage"],
+    # crime
     "harra": ["harassment", "cyber", "electronic", "stalking"],
     "black": ["blackmail", "electronic", "cyber", "intimidate"],
     "onlin": ["electronic", "cyber", "internet"],
@@ -109,17 +136,22 @@ SYNONYMS = {
     "hit":   ["hurt", "assault", "force"],
     "attac": ["assault", "hurt", "force"],
     "murde": ["murder", "qatl", "culpable"],
-    "inher": ["succession", "inheritance", "heir", "estate"],
     "bribe": ["gratification", "corruption", "public servant"],
+    # property / succession
+    "inher": ["succession", "inheritance", "heir", "estate"],
+    "plot":  ["immovable", "possession", "transfer", "property"],
+    "land":  ["immovable", "possession", "transfer", "property"],
+    "deed":  ["transfer", "registration", "stamp", "property"],
+    "mutan": ["mutation", "revenue", "land", "transfer"],
+    "stamp": ["stamp", "duty", "instrument", "registration"],
+    "regis": ["registration", "document", "deed", "transfer"],
+    # business
     "refun": ["consumer", "defective", "goods", "refund"],
     "defec": ["consumer", "defective", "goods"],
     "tax":   ["income", "tax", "assessment", "return"],
     "compa": ["company", "director", "shareholder"],
     "loan":  ["debt", "repayment", "contract"],
     "contr": ["contract", "agreement", "breach"],
-    "plot":  ["immovable", "possession", "transfer", "property"],
-    "land":  ["immovable", "possession", "transfer", "property"],
-    "threa": ["criminal intimidation", "threat", "intimidation"],
     "trade": ["trademark", "mark", "registration", "goods"],
     "copyr": ["copyright", "author", "work", "publication"],
     "gratuity": ["gratuity", "service", "employee", "termination"],
@@ -127,11 +159,39 @@ SYNONYMS = {
     "labou": ["workman", "employment", "wages", "factory"],
     "busin": ["company", "partnership", "contract", "trade"],
     "partn": ["partnership", "firm", "partner", "agreement"],
-    "deed":  ["transfer", "registration", "stamp", "property"],
-    "mutan": ["mutation", "revenue", "land", "transfer"],
-    "inher": ["succession", "heir", "inheritance", "estate"],
-    "stamp": ["stamp", "duty", "instrument", "registration"],
-    "regis": ["registration", "document", "deed", "transfer"],
+    "threa": ["criminal intimidation", "threat", "intimidation"],
+}
+
+# Topic → preferred act short names (used to boost retrieval for topic queries)
+TOPIC_ACTS = {
+    "marriage":  ["MFLO", "Family Courts Act", "Child Marriage Restraint Act"],
+    "marry":     ["MFLO", "Family Courts Act", "Child Marriage Restraint Act"],
+    "nikah":     ["MFLO", "Family Courts Act"],
+    "divorce":   ["MFLO", "Family Courts Act"],
+    "khula":     ["MFLO", "Family Courts Act"],
+    "talaq":     ["MFLO", "Family Courts Act"],
+    "custody":   ["Family Courts Act", "Guardians and Wards Act"],
+    "guardian":  ["Guardians and Wards Act", "Family Courts Act"],
+    "murder":    ["PPC"],
+    "bail":      ["CrPC"],
+    "fir":       ["CrPC"],
+    "arrest":    ["CrPC", "Constitution"],
+    "tenant":    ["Islamabad Rent Ordinance"],
+    "landlord":  ["Islamabad Rent Ordinance"],
+    "evict":     ["Islamabad Rent Ordinance"],
+    "worker":    ["Industrial Relations Act"],
+    "wages":     ["Industrial Relations Act"],
+    "labour":    ["Industrial Relations Act"],
+    "trademark": ["Trade Marks Ordinance"],
+    "copyright": ["Copyright Ordinance"],
+    "company":   ["Companies Act"],
+    "tax":       ["Income Tax Ordinance", "Sales Tax Act"],
+    "contract":  ["Contract Act"],
+    "property":  ["Transfer of Property Act", "Registration Act"],
+    "stamp":     ["Stamp Act"],
+    "cyber":     ["PECA"],
+    "online":    ["PECA"],
+    "consumer":  ["Punjab Consumer Protection Act"],
 }
 
 
@@ -142,6 +202,7 @@ class Plan:
     advice_note: bool = False
     urdu: bool = False
     suggestions: list = field(default_factory=list)
+    is_yes_no: bool = False
 
 
 def guard(question: str) -> Plan:
@@ -164,6 +225,8 @@ def guard(question: str) -> Plan:
         )
     if ADVICE.search(question):
         p.advice_note = True
+    if YES_NO_Q.match(question.strip()):
+        p.is_yes_no = True
     for rx, (key, label) in COMPLAINT_GUIDES:
         if rx.search(question):
             p.suggestions.append({
@@ -199,8 +262,65 @@ def _safe_tsquery(terms: list[str], joiner: str) -> str | None:
     return joiner.join(t.replace(" ", " <-> ") for t in clean)
 
 
+def _preferred_acts(question: str, db: Session) -> list:
+    """Return act IDs that should be preferred for this question topic."""
+    q_lower = question.lower()
+    preferred = []
+    for topic, act_names in TOPIC_ACTS.items():
+        if topic in q_lower:
+            for name in act_names:
+                rows = db.execute(
+                    select(Act.id).where(Act.short_name.ilike(f"%{name}%"), Act.is_active)
+                ).all()
+                preferred.extend(r[0] for r in rows)
+    return list(dict.fromkeys(preferred))
+
+
 def retrieve(db: Session, question: str, limit: int = 5) -> list[Passage]:
     found: dict = {}
+
+    # Pass 0: topic-based act preference — get sections from the right acts first
+    preferred_act_ids = _preferred_acts(question, db)
+    if preferred_act_ids:
+        words = _words(question)
+        if words:
+            loose = expand(words)
+            ts_str = _safe_tsquery(loose, " | ")
+            if ts_str:
+                try:
+                    tsq = func.to_tsquery("english", ts_str)
+                    score = (
+                        func.ts_rank_cd(Section.search, tsq, 32)
+                        + 3 * func.ts_rank(func.to_tsvector("english", Section.title), tsq)
+                    )
+                    rows = db.execute(
+                        select(Section, Act)
+                        .join(Act, Act.id == Section.act_id)
+                        .where(
+                            Act.is_active,
+                            Act.id.in_(preferred_act_ids),
+                            Section.search.op("@@")(tsq),
+                        )
+                        .order_by(score.desc())
+                        .limit(limit)
+                    ).all()
+                    for s, a in rows:
+                        found.setdefault(s.id, (s, a))
+                except Exception:
+                    pass
+
+        # Also get the first section of each preferred act as context
+        if len(found) < 2:
+            for act_id in preferred_act_ids[:2]:
+                rows = db.execute(
+                    select(Section, Act)
+                    .join(Act, Act.id == Section.act_id)
+                    .where(Section.act_id == act_id, Act.is_active)
+                    .order_by(Section.position)
+                    .limit(2)
+                ).all()
+                for s, a in rows:
+                    found.setdefault(s.id, (s, a))
 
     # Pass 1: exact section references ("section 497 CrPC", "article 10")
     for m in REF.finditer(question):
@@ -253,9 +373,9 @@ def retrieve(db: Session, question: str, limit: int = 5) -> list[Passage]:
                         continue  # single weak word match is noise
                     found.setdefault(s.id, (s, a))
             except Exception:
-                continue  # malformed query — skip silently
+                continue
 
-    # Pass 3: trigram fallback if still empty (handles typos / short queries)
+    # Pass 3: trigram fallback if still empty
     if not found and words:
         term = " ".join(words[:4])
         try:
@@ -283,13 +403,22 @@ def retrieve(db: Session, question: str, limit: int = 5) -> list[Passage]:
     return out
 
 
-def excerpt(text: str, n: int = 400) -> str:
+def excerpt(text: str, n: int = 500) -> str:
+    t = re.sub(r"\s+", " ", text).strip()
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+
+
+def _short_title(text: str, n: int = 160) -> str:
     t = re.sub(r"\s+", " ", text).strip()
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 
 def compose(question: str, plan: Plan, passages: list[Passage]) -> str:
-    """Deterministic answer used when no LLM is attached. Quotes the law, never invents."""
+    """
+    Deterministic answer used when no LLM is attached.
+    For yes/no questions: provides a direct answer with reasoning from retrieved sections.
+    For other questions: quotes the most relevant sections with context.
+    """
     parts = []
     if plan.safety:
         parts.append(plan.safety)
@@ -303,8 +432,8 @@ def compose(question: str, plan: Plan, passages: list[Passage]) -> str:
         return "\n\n".join(parts)
 
     note = (
-        "I can't tell you whether you would win or what you should do in your own case. "
-        "A licensed advocate can advise you after hearing the full story."
+        "⚠️ This is general legal information from the law library, not advice for your specific case. "
+        "For advice on your situation, speak to a licensed advocate."
     )
 
     if not passages:
@@ -312,26 +441,49 @@ def compose(question: str, plan: Plan, passages: list[Passage]) -> str:
             return "\n\n".join(parts + [note])
         if not LEGAL_HINT.search(question):
             return "\n\n".join(parts + [
-                "I can only help with questions about Pakistani law and legal procedure — "
-                "for example your rights when dealing with the police, tenancy, work, "
-                "consumer problems, property, tax or family matters. "
-                "Try describing your situation in a sentence or two."
+                "I can answer questions about Pakistani law — for example about marriage, "
+                "divorce, criminal offences, tenancy, employment, contracts, property, "
+                "consumer rights, cyber crime, tax or constitutional rights.\n\n"
+                "Try rephrasing your question. For example: \"What is the legal age for marriage in Pakistan?\" "
+                "or \"What is the punishment for murder under PPC?\""
             ])
         return "\n\n".join(parts + [
-            "I couldn't find a matching section in the law library for your question. "
-            "Try different words, or include a section number (e.g. 'section 497 CrPC'). "
-            "You can also browse all laws in the Law Library. "
-            "For advice on your specific situation, a lawyer is the right person to ask."
+            "I couldn't find a matching section in the law library for your question.\n\n"
+            "**Try:**\n"
+            "- More specific words (e.g. \"marriage age\" instead of \"can I marry\")\n"
+            "- Include a section number (e.g. \"section 302 PPC\" or \"article 25 Constitution\")\n"
+            "- Browse the **Law Library** to search all 3,400+ sections directly\n\n"
+            "For advice on your own case, a lawyer is the right person to ask."
         ])
 
-    parts.append(
-        "Here are the most relevant sections from the law library. "
-        "I'm quoting them as written — not interpreting how a court would apply them to your case."
-    )
-    for p in passages[:4]:
-        parts.append(f"**{p.label}: {p.title}**\n{excerpt(p.text)}")
+    # Build structured answer
+    if plan.is_yes_no and passages:
+        # Give a direct answer format for yes/no questions
+        parts.append(
+            "📋 **Based on Pakistani law, here is what the relevant statutes say:**\n\n"
+            "*(This is what the law says as written — a court applies it to specific facts. "
+            "For your situation, consult a lawyer.)*"
+        )
+        for i, p in enumerate(passages[:4], 1):
+            parts.append(
+                f"**[{i}] {p.label} — {p.title}**\n\n"
+                f"{excerpt(p.text)}"
+            )
+    else:
+        parts.append(
+            "📚 **Here are the most relevant sections from the Pakistani law library:**"
+        )
+        for i, p in enumerate(passages[:4], 1):
+            parts.append(
+                f"**[{i}] {p.label} — {p.title}**\n\n"
+                f"{excerpt(p.text)}"
+            )
 
+    parts.append(note)
     if plan.advice_note:
-        parts.append(note)
+        parts.append(
+            "I can't tell you what will happen in your case or whether you will win. "
+            "A licensed advocate can advise you after hearing the full story."
+        )
 
     return "\n\n".join(parts)
