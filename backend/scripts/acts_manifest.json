@@ -1,5 +1,93 @@
 [
   {
+    "match": "CODE OF CIVIL PROCEDURE|Code_of_Civil|CPC_1908",
+    "short_name": "CPC",
+    "title": "Code of Civil Procedure, 1908",
+    "year": 1908,
+    "category": "civil",
+    "description": "Rules governing civil suits in Pakistan: how to file, serve, try, appeal and enforce civil court decisions."
+  },
+  {
+    "match": "DISSOLUTION OF MUSLIM MARRIAGES|Dissolution_Muslim",
+    "short_name": "Dissolution of Muslim Marriages Act",
+    "title": "Dissolution of Muslim Marriages Act, 1939",
+    "year": 1939,
+    "category": "family",
+    "description": "Grounds on which a Muslim woman may seek dissolution of her marriage through a court, including cruelty, desertion and failure to maintain."
+  },
+  {
+    "match": "ZINA|HUDOOD|Zina_Hudood",
+    "short_name": "Zina Ordinance",
+    "title": "Offence of Zina (Enforcement of Hudood) Ordinance, 1979",
+    "year": 1979,
+    "category": "criminal",
+    "description": "Defines and prescribes punishment for Zina (fornication/adultery) under the Hudood laws of Pakistan."
+  },
+  {
+    "match": "HINDU MARRIAGE|Hindu_Marriage",
+    "short_name": "Hindu Marriage Act",
+    "title": "Hindu Marriage Act, 2017",
+    "year": 2017,
+    "category": "family",
+    "description": "Registration, validity, judicial separation and dissolution of Hindu marriages in Pakistan."
+  },
+  {
+    "match": "ARMS ACT|Arms_Act",
+    "short_name": "Arms Act",
+    "title": "Arms Act, 1878",
+    "year": 1878,
+    "category": "criminal",
+    "description": "Regulates possession, manufacture, sale and import/export of arms and ammunition in Pakistan."
+  },
+  {
+    "match": "DRUGS ACT|Drugs_Act",
+    "short_name": "Drugs Act",
+    "title": "Drugs Act, 1976",
+    "year": 1976,
+    "category": "consumer",
+    "description": "Regulation of manufacture, import, export, storage and sale of drugs and medicines in Pakistan."
+  },
+  {
+    "match": "MUSLIM PERSONAL LAW|SHARIAT APPLICATION|Muslim_Personal_Law",
+    "short_name": "Muslim Personal Law Act",
+    "title": "West Pakistan Muslim Personal Law (Shariat) Application Act, 1962",
+    "year": 1962,
+    "category": "family",
+    "description": "Applies Muslim Personal Law (Shariat) to succession, special property of females, betrothal, marriage, divorce, maintenance and guardianship."
+  },
+  {
+    "match": "LIMITATION ACT|Limitation_Act",
+    "short_name": "Limitation Act",
+    "title": "Limitation Act, 1908",
+    "year": 1908,
+    "category": "civil",
+    "description": "Time limits within which suits, appeals and applications must be filed in Pakistani courts."
+  },
+  {
+    "match": "SUCCESSION ACT|Succession_Act",
+    "short_name": "Succession Act",
+    "title": "Succession Act, 1925",
+    "year": 1925,
+    "category": "civil",
+    "description": "Rules governing testamentary and intestate succession for non-Muslims in Pakistan, including wills, domicile and probate."
+  },
+  {
+    "match": "ARBITRATION ACT|Arbitration_Act|ARBITRATION.*1940",
+    "short_name": "Arbitration Act",
+    "title": "Arbitration Act, 1940",
+    "year": 1940,
+    "category": "commercial",
+    "description": "Rules for referring disputes to arbitration, the powers of arbitrators, and the enforcement of arbitration awards in Pakistan."
+  },
+  {
+    "match": "WEST PAKISTAN.*RENT|URBAN RENT RESTRICTION|West_Pakistan_Rent",
+    "short_name": "West Pakistan Rent Ordinance",
+    "title": "West Pakistan Urban Rent Restriction Ordinance, 1959",
+    "year": 1959,
+    "category": "civil",
+    "description": "Fair rent, tenant protections and eviction procedures in urban areas of Punjab, Sindh, KPK and Balochistan."
+  },
+  {
     "match": "INDUSTRIAL RELATIONS",
     "short_name": "Industrial Relations Act",
     "title": "Industrial Relations Act, 2012",
