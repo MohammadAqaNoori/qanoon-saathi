@@ -92,6 +92,7 @@ def ask(cid: uuid.UUID, body: Ask, user: User = Depends(current_user), db: Sessi
         raise HTTPException(409, "This conversation is full. Start a new one.")
     question = body.content.strip()
     plan = guard(question)
+    # Always attempt retrieval — even for Urdu queries (engine translates terms before searching)
     passages = [] if plan.refuse else retrieve(db, question)
     text = plan.refuse
     ai = False
@@ -104,7 +105,7 @@ def ask(cid: uuid.UUID, body: Ask, user: User = Depends(current_user), db: Sessi
             ai = True
         except AINotEnabled:
             text = compose(question, plan, passages)
-    sources = [{"kind": "section", "id": p.section_id, "label": p.label, "title": p.title} for p in passages[:4]] if not plan.urdu else []
+    sources = [{"kind": "section", "id": p.section_id, "label": p.label, "title": p.title} for p in passages[:4]]
     suggestions = list(plan.suggestions)
     if plan.urdu:
         suggestions.append({"kind": "guide", "label": "Urdu guides and glossary", "link": "/app/rights"})

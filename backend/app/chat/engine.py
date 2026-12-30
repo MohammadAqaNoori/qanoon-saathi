@@ -47,6 +47,48 @@ YES_NO_Q = re.compile(
 # Urdu character range
 ARABIC = re.compile(r"[؀-ۿ]")
 
+# ── Roman Urdu → English legal term map ──────────────────────────────────────
+# When a user types in Roman Urdu (e.g. "zamanat", "talaq", "kiraya"),
+# we append the English equivalents so full-text search finds the right sections.
+URDU_TERMS = {
+    "nikah": "marriage", "talaq": "divorce dissolution", "khula": "dissolution marriage",
+    "mehr": "dower", "haq mehr": "dower marriage", "nafqa": "maintenance",
+    "naan nafqa": "maintenance wife", "iddah": "divorce period", "iddat": "divorce period",
+    "qatl": "murder culpable homicide", "qatl e amd": "murder intentional",
+    "chor": "theft robbery", "daka": "robbery dacoity", "dacoiti": "dacoity robbery",
+    "rishwat": "bribery gratification", "dhoka": "cheating fraud dishonestly",
+    "tashadud": "hurt assault", "gaali": "defamation", "tohmat": "defamation",
+    "zamanat": "bail", "giraftari": "arrest", "rehand": "remand",
+    "muqadma": "case suit", "adalat": "court", "polis": "police",
+    "darkhast": "application", "shikayat": "complaint",
+    "zameen": "land immovable property", "ghar": "premises house property",
+    "makan": "premises house", "kiraya": "rent tenancy",
+    "intiqal": "mutation transfer", "fard": "land record",
+    "registry": "registration deed",
+    "naukri": "employment job", "mazdoor": "workman employee",
+    "tankhwah": "wages salary", "barkhargi": "dismissal termination",
+    "waqil": "lawyer advocate", "qanoon": "law statute",
+    "saza": "punishment penalty sentence", "jurm": "crime offence",
+    "shohar": "husband marriage", "biwi": "wife marriage",
+    "wirasat": "inheritance succession", "wasiyat": "will testament",
+    "dastoor": "constitution", "azaadi": "freedom rights",
+    "insaaf": "justice", "hukumat": "government state",
+    "beti": "daughter inheritance", "baap": "father guardian",
+    "jageer": "property land immovable",
+}
+
+
+def _translate_urdu_terms(text: str) -> str:
+    """Append English equivalents for any Roman Urdu legal terms found in the text."""
+    lower = text.lower()
+    additions = []
+    for urdu, english in URDU_TERMS.items():
+        if urdu in lower:
+            additions.extend(english.split())
+    if additions:
+        return text + " " + " ".join(dict.fromkeys(additions))
+    return text
+
 # keyword patterns -> complaint guide suggestion
 COMPLAINT_GUIDES = [
     (re.compile(r"\b(fir|police|theft|stolen|robbery|assault|murder|threat\w*|arrest)\b", re.I),
@@ -225,6 +267,12 @@ def guard(question: str) -> Plan:
     letters = re.sub(r"\s", "", question)
     if letters and len(ARABIC.findall(letters)) / len(letters) > 0.3:
         p.urdu = True
+    # Also detect Roman Urdu by checking for common terms
+    if not p.urdu:
+        q_lower = question.lower()
+        urdu_hits = sum(1 for term in URDU_TERMS if term in q_lower)
+        if urdu_hits >= 2:
+            p.urdu = True
     if SELF_HARM.search(question):
         p.refuse = (
             "I'm really sorry you're feeling this way. I can't help with this the way "
@@ -292,6 +340,8 @@ def _preferred_acts(question: str, db: Session) -> list:
 
 
 def retrieve(db: Session, question: str, limit: int = 5) -> list[Passage]:
+    # Translate Roman Urdu terms to English equivalents before all search passes
+    question = _translate_urdu_terms(question)
     found: dict = {}
 
     # Pass 0: topic-based act preference — get sections from the right acts first
@@ -439,12 +489,26 @@ def compose(question: str, plan: Plan, passages: list[Passage]) -> str:
         parts.append(plan.safety)
 
     if plan.urdu:
-        parts.append(
-            "آپ نے اردو میں سوال کیا ہے۔ ابھی قانون لائبریری میں اردو میں تلاش ممکن نہیں، "
-            "لیکن 'اپنے حقوق جانیں' سیکشن میں اردو رہنمائی اور لغت موجود ہے۔ "
-            "انگریزی میں سوال کر کے متعلقہ قانونی دفعات بھی دیکھ سکتے ہیں۔"
-        )
-        return "\n\n".join(parts)
+        # We searched using translated terms — show results with Urdu guidance
+        if passages:
+            parts.append(
+                "آپ کے سوال سے متعلق قانونی دفعات یہ ہیں۔ "
+                "یہ قانون کا متن انگریزی میں ہے — اردو رہنمائی کے لیے 'اپنے حقوق جانیں' سیکشن دیکھیں۔"
+            )
+            for i, p in enumerate(passages[:4], 1):
+                parts.append(f"**[{i}] {p.label} — {p.title}**\n\n{excerpt(p.text)}")
+            parts.append(
+                "⚠️ یہ عمومی قانونی معلومات ہے، آپ کے مقدمے کا قانونی مشورہ نہیں۔ "
+                "اپنے مسئلے کے لیے کسی وکیل سے رجوع کریں۔"
+            )
+            return "\n\n".join(parts)
+        else:
+            parts.append(
+                "آپ نے اردو میں سوال کیا ہے۔ متعلقہ دفعات نہیں ملیں — "
+                "انگریزی میں سوال کریں یا 'قانون لائبریری' میں تلاش کریں۔\n\n"
+                "'اپنے حقوق جانیں' سیکشن میں اردو رہنمائی اور لغت موجود ہے۔"
+            )
+            return "\n\n".join(parts)
 
     note = (
         "⚠️ This is general legal information from the law library, not advice for your specific case. "
