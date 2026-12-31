@@ -70,8 +70,15 @@ function Bubble({ m, onRate, onFlag }) {
           'text-[15px] leading-relaxed shadow-sm',
           m.streaming && 'border-brand/30',
         )}>
-          {m.content ? <Rich text={m.content} /> : <span className="text-muted">…</span>}
-          {m.streaming && (
+          {m.content ? <Rich text={m.content} /> : (
+            /* Loading dots animation while waiting for first token */
+            <div className="flex items-center gap-1.5 py-1">
+              <span className="size-2 rounded-full bg-brand/40 animate-bounce" style={{animationDelay: '0ms'}} />
+              <span className="size-2 rounded-full bg-brand/40 animate-bounce" style={{animationDelay: '150ms'}} />
+              <span className="size-2 rounded-full bg-brand/40 animate-bounce" style={{animationDelay: '300ms'}} />
+            </div>
+          )}
+          {m.streaming && m.content && (
             <span className="ml-0.5 inline-block h-4 w-0.5 animate-pulse rounded-full bg-brand align-middle" />
           )}
         </div>

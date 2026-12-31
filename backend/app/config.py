@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     ai_enabled: bool = False
     anthropic_api_key: str = ""
     ai_model: str = "claude-haiku-5-5"
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-1.5-flash"
+    ai_provider: str = "gemini"   # "gemini" | "anthropic" | "none"
     ai_timeout_seconds: int = 30
     mail_from: str = "Qanoon Saathi <no-reply@qanoonsaathi.pk>"
 
